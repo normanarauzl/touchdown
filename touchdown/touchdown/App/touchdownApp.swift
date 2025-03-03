@@ -9,10 +9,13 @@ import SwiftUI
 
 @main
 struct touchdownApp: App {
+    
+    @StateObject private var appCoordinator: AppCoordinator = .init()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(Shop())
+                .environmentObject(appCoordinator)
         }
     }
 }

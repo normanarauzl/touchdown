@@ -9,7 +9,7 @@ import SwiftUI
 
 struct TopPartDetailView: View {
     
-    @EnvironmentObject var shop: Shop
+    let product: Product
     @State private var isAnimating: Bool = false
     
     var body: some View {
@@ -18,7 +18,7 @@ struct TopPartDetailView: View {
                 Text("Price")
                     .fontWeight(.semibold)
                 
-                Text(shop.selectedProduct?.formattedPrice ?? sampleProduct.formattedPrice)
+                Text(product.formattedPrice)
                     .font(.largeTitle)
                     .fontWeight(.black)
                     .scaleEffect(1.35, anchor: .leading)
@@ -27,7 +27,7 @@ struct TopPartDetailView: View {
             
             Spacer()
             
-            Image(shop.selectedProduct?.image ?? sampleProduct.image)
+            Image(product.image)
               .resizable()
               .scaledToFit()
               .offset(y: isAnimating ? 0 : -35)
@@ -38,9 +38,4 @@ struct TopPartDetailView: View {
             }
         }
     }
-}
-
-#Preview {
-    TopPartDetailView()
-        .environmentObject(Shop())
 }

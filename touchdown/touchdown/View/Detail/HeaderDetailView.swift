@@ -9,23 +9,16 @@ import SwiftUI
 
 struct HeaderDetailView: View {
     
-    @EnvironmentObject var shop: Shop
+    let product: Product
     
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Protective Gear")
             
-            Text(shop.selectedProduct?.name ?? sampleProduct.name)
+            Text(product.name)
               .font(.largeTitle)
               .fontWeight(.black)
         }
         .foregroundColor(.white)
     }
-}
-
-#Preview {
-    HeaderDetailView()
-        .environmentObject(Shop())
-        .padding()
-        .background(Color.gray)
 }
