@@ -11,7 +11,7 @@ final class AppCoordinator: Coordinator {
     
     @Published var navigationPath: NavigationPath = .init()
     
-    lazy var associatedView: SomeView = homeView
+    lazy var associatedView: SomeView = build(for: .showHome)
     
     private var homeView: some View {
         HomeView(shop: Shop())
